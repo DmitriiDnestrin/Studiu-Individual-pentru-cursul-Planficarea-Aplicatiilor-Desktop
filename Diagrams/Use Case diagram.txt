@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Пользователь" as User
+actor "Облачный Сервер" as Server
+
+rectangle "Приложение Заметки и Органайзер" {
+usecase "Авторизация в системе" as UC_Auth
+usecase "Создание новой заметки" as UC_Create
+usecase "Редактирование заметки" as UC_Edit
+usecase "Шеринг заметки" as UC_Share
+usecase "Генерация защищенной ссылки" as UC_Link
+usecase "Регистрация ссылки на сервере" as UC_Reg
+}
+
+User --> UC_Auth
+User --> UC_Create
+User --> UC_Edit
+User --> UC_Share
+UC_Share .> UC_Link : <<include>>
+UC_Link ..> UC_Reg : <<include>>
+Server --> UC_Reg
+@enduml
